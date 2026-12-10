@@ -1,5 +1,10 @@
 Final Project – Autonomous Line-Following Robot with Obstacle Avoidance
 
+**Team Members**
+
+- Sroeun Kasing
+- Try Chhensorng
+
 **Overview**
 
 This is the final project for the Introduction to Robotics course: a four-wheeled differential-drive robot that autonomously follows a black line marked on the floor which is the same as the mini project, and implemented to react to red and green boxes placed along the track as obstacles. Rather than just stopping or backing away when it meets an obstacle, the robot identifies the box's color with a custom-trained object detector and steers around it in the corresponding direction before rejoining the line, combining classic computer-vision line following with a small perception-and-planning pipeline split across two processors.
@@ -18,4 +23,4 @@ On the hardware side, the project needs an ESP32 dev board wired to four DC moto
 
 Most of the hard problems here were about timing and coordination rather than any single algorithm. Early versions let a flickering YOLO detection re-trigger the avoidance turn mid-maneuver, adding extra untracked rotation every time a box entered and left the frame — fixed by locking the state machine so a new detection can't hijack a maneuver that's already in its forward/turnback/recover phase. The recovery phase also used to hand control straight back to line-following the instant the turn-back finished, which made the robot immediately trip the "line not seen" search logic before it had actually driven back over the line; that was solved by adding a forced-forward recovery window instead of an instant handoff. Steering torque was another issue — the gentle PWM speed used for everyday line corrections wasn't strong enough to pivot the robot around a box, so the avoidance turns were given their own higher-power motor commands. On the vision side, running YOLO at full camera resolution and frame rate on the Pi's CPU was too slow to keep the line-following loop responsive, so detection was throttled to a lower resolution and moved onto its own thread running independently of the main video loop.
 
-[Demonstration Video](https://youtu.be/VbHF29FhLxE?si=5uY8u9CRuxDRA42D)
+[Demonstration Video](https://www.youtube.com/shorts/RcMYXpnPx9s)
